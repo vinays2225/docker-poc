@@ -84,3 +84,12 @@ resource "aws_vpc_security_group_ingress_rule" "my_ip" {
   ip_protocol = "tcp"
   to_port     = 22
 }
+
+resource "aws_vpc_security_group_ingress_rule" "my_ip_80" {
+  security_group_id = local.myip_sg_id # destination, where you are creating the rule
+
+  cidr_ipv4   = "${local.my_ip}/32" # source, where is traffic coming from
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
+}
